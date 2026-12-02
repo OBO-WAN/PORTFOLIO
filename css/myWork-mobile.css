@@ -131,6 +131,7 @@
 
   .workCard__media {
     width: 100%;
+    container-type: inline-size;
     gap: 12px;
     padding-top: 0;
     align-items: stretch;
@@ -139,7 +140,8 @@
   .workCard__previewWrap {
     width: 100%;
     margin-top: 12px;
-    border-radius: 16px 16px 16px 16px;
+    /* Match the 30-unit corners in Join’s 337-unit-wide artwork. */
+    border-radius: calc(100cqw * 30 / 337);
     overflow: hidden;
   }
 
@@ -147,7 +149,7 @@
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 16px 16px 16px 16px;
+    border-radius: inherit;
   }
 
   .workCard__actions {
