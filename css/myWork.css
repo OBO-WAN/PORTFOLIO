@@ -156,14 +156,14 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 337 / 203;
-  object-fit: cover;
-  border-radius: inherit;
 }
 
 .workCard__preview[src$="/fagotes-online.webp"] {
+  aspect-ratio: 337 / 203;
+  object-fit: cover;
   /* Keep the headline and the musician inside the crop. */
   object-position: 60% center;
+  border-radius: inherit;
 }
 
 .workCard__actions {
