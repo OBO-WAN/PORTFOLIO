@@ -150,12 +150,6 @@
     border-radius: 16px 16px 16px 16px;
   }
 
-  .workCard__preview[src$="/fagotes-online.webp"] {
-    aspect-ratio: 337 / 203;
-    object-fit: contain;
-    background-color: #222924;
-  }
-
   .workCard__actions {
     display: flex;
     flex-direction: column;
