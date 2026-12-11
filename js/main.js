@@ -5,31 +5,19 @@ function initWorkCardToggles() {
 
 /** Binds one work card toggle. */
 function bindWorkCardToggle(button) {
-  button.addEventListener("click", () => {
-    toggleWorkCard(button);
-  });
-}
-
-/** Toggles one work card open or closed. */
-function toggleWorkCard(button) {
   const card = button.closest(".workCard");
   if (!card) return;
 
-  const isOpen = card.classList.toggle("workCard--open");
-  updateWorkCardToggle(button, isOpen);
-}
+  // Each button contains its localized label followed by the decorative arrow.
+  const label = button.firstChild;
+  const collapsedLabel = label.textContent;
+  const expandedLabel = button.closest(".myWork__cards")?.dataset.collapseLabel || "Show less";
 
-/** Updates a work card toggle button. */
-function updateWorkCardToggle(button, isOpen) {
-  button.setAttribute("aria-expanded", String(isOpen));
-  button.innerHTML = getWorkCardToggleMarkup(isOpen);
-}
-
-/** Gets work card toggle markup. */
-function getWorkCardToggleMarkup(isOpen) {
-  return isOpen
-    ? 'Show less <span class="workCard__toggleIcon" aria-hidden="true">▼</span>'
-    : 'Show me more <span class="workCard__toggleIcon" aria-hidden="true">▼</span>';
+  button.addEventListener("click", () => {
+    const isOpen = card.classList.toggle("workCard--open");
+    button.setAttribute("aria-expanded", String(isOpen));
+    label.textContent = isOpen ? expandedLabel + " " : collapsedLabel;
+  });
 }
 
 /** Initializes the mobile contact carousel. */
