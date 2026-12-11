@@ -11,7 +11,7 @@
 .myWork__headline {
   position: absolute;
   left: 56px;
-  top: 25%;
+  top: max(25%, 136px); /* Half the 240px heading plus 16px of clearance. */
   transform: translateY(-50%);
   display: flex;
   align-items: center;
