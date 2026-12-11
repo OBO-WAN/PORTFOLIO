@@ -263,9 +263,9 @@ function scrollMobileTargetIntoView(target, behavior) {
   });
 }
 
-/** Checks whether native mobile anchor behavior should run. */
-function shouldUseNativeMobileAnchor(link, href) {
-  return false;
+/** The mobile menu links point directly to visible section IDs. */
+function isNativeMobileMenuAnchor(href) {
+  return isMobileViewport() && [...mobileMenuLinks].some((link) => link.hash === href);
 }
 
 /** Sets up custom section anchor scrolling. */
@@ -289,10 +289,7 @@ function bindSectionAnchorLink(link) {
 function handleSectionAnchorClick(event, link) {
   const href = link.getAttribute("href");
 
-  if (shouldUseNativeMobileAnchor(link, href)) {
-    closeMenu();
-    return;
-  }
+  if (link.matches(".mobileMenu__link") && isMobileViewport()) return;
 
   handleCustomAnchorClick(event, href);
 }
@@ -311,15 +308,18 @@ function setupInitialHashScrolling() {
   const href = window.location.hash;
   if (!href) return;
 
-  requestAnimationFrame(() => scrollToAnchorTarget(href, "auto"));
-  window.addEventListener("load", () => scrollToAnchorTarget(href, "auto"), {
-    once: true,
-  });
+  function scrollIfStillCurrent() {
+    if (window.location.hash === href) scrollToAnchorTarget(href, "auto");
+  }
+
+  requestAnimationFrame(scrollIfStillCurrent);
+  window.addEventListener("load", scrollIfStillCurrent, { once: true });
 }
 
 /** Sets up hashchange scrolling. */
 function setupHashChangeScrolling() {
   window.addEventListener("hashchange", () => {
-    scrollToAnchorTarget(window.location.hash, "smooth");
+    const href = window.location.hash;
+    if (!isNativeMobileMenuAnchor(href)) scrollToAnchorTarget(href, "smooth");
   });
 }

@@ -119,6 +119,7 @@
 }
 
 .contact__formWrap {
+  scroll-snap-align: none start;
   display: flex;
   align-items: flex-start;
   gap: 18px;

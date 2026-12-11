@@ -341,6 +341,7 @@ section {
   }
 
   body.menu-open .mobileMenu {
+    transition: opacity 0.25s ease;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -426,4 +427,22 @@ body.menu-open .mobileMenu__lang {
 
 .mobileMenu__divider {
   color: #4A4A4A;
+}
+
+/* Keep the menu links below the sticky bar when half a screen is too short. */
+@media (max-width: 768px) and (max-height: 700px) {
+  .mobileMenu {
+    box-sizing: border-box;
+    bottom: auto;
+    height: auto;
+    max-height: 100vh;
+    max-height: 100dvh;
+    padding: 84px 0 16px;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  .mobileMenu > * {
+    flex-shrink: 0;
+  }
 }
